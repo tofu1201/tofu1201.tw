@@ -108,6 +108,7 @@
     .project-title{font-size:18px;font-weight:850;margin:3px 0 2px}
     .project-url{font:12px/1.7 ui-monospace,Consolas,monospace;color:var(--muted);word-break:break-word}
     .project-link{display:inline-block;padding:7px 10px;border:1px solid var(--soft);border-radius:5px;background:var(--paper);font-size:12px;text-decoration:none;font-weight:750;white-space:nowrap}
+    .project-link .link-notice{display:block;font-size:11px;font-weight:400;color:var(--muted)}
     .project-link:hover{border-color:var(--blue);color:var(--blue)}
     .project-row ul{margin:17px 0 0;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.85}
     .project-row li+li{margin-top:4px}
@@ -149,10 +150,10 @@
   </style>
 </head>
 <body>
-<a class="skip" href="#top">跳至主要內容</a>
+<a class="skip" href="#top" title="跳至主要內容（移動焦點至主要內容區域）" aria-label="跳至主要內容（移動焦點至主要內容區域）">跳至主要內容</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="identity" href="#top"><span class="identity-mark" aria-hidden="true">T.</span><span>Tofu's Learning Notebook</span></a>
+    <a class="identity" href="#top" title="Tofu's Learning Notebook（移動焦點至主要內容區域）" aria-label="Tofu's Learning Notebook（移動焦點至主要內容區域）"><span class="identity-mark" aria-hidden="true">T.</span><span>Tofu's Learning Notebook</span></a>
     <div class="top-right">
       <span class="tiny-label">INFO CLASS / 2026</span>
       <button class="ctrl" id="themeToggle" type="button" aria-label="切換日間／夜間閱讀模式" aria-pressed="false">☾ 夜讀</button>
@@ -161,24 +162,24 @@
   </div>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 </header>
-<main class="wrap workspace" id="top">
+<main class="wrap workspace" id="top" tabindex="-1">
   <aside class="sidebar" aria-label="筆記目錄">
     <p class="index-head">TABLE OF CONTENTS</p>
     <div class="index">
       <h2>這本筆記的目錄</h2>
       <nav class="toc" aria-label="計畫章節">
-        <a href="#intro"><b>01</b> 為什麼想這樣學</a>
-        <a href="#projects"><b>02</b> 想完成的專案</a>
-        <a href="#timeline"><b>03</b> 學習怎麼進行</a>
-        <a href="#evaluation"><b>04</b> 課堂約定與驗收</a>
-        <a href="#teacher"><b>05</b> 給老師的便條</a>
+        <a href="#intro" title="01 為什麼想這樣學（移動焦點至學習動機區域）" aria-label="01 為什麼想這樣學（移動焦點至學習動機區域）"><b>01</b> 為什麼想這樣學</a>
+        <a href="#projects" title="02 想完成的專案（移動焦點至專案區域）" aria-label="02 想完成的專案（移動焦點至專案區域）"><b>02</b> 想完成的專案</a>
+        <a href="#timeline" title="03 學習怎麼進行（移動焦點至學習方式區域）" aria-label="03 學習怎麼進行（移動焦點至學習方式區域）"><b>03</b> 學習怎麼進行</a>
+        <a href="#evaluation" title="04 課堂約定與驗收（移動焦點至課堂約定與驗收區域）" aria-label="04 課堂約定與驗收（移動焦點至課堂約定與驗收區域）"><b>04</b> 課堂約定與驗收</a>
+        <a href="#teacher" title="05 給老師的便條（移動焦點至給老師的便條區域）" aria-label="05 給老師的便條（移動焦點至給老師的便條區域）"><b>05</b> 給老師的便條</a>
       </nav>
     </div>
     <div class="side-postit"><div class="postit-title">✦ 小提醒</div><p>這不是免上課申請，而是希望在符合課堂要求的前提下，做更多有成果的自主實作。</p></div>
   </aside>
 
   <div class="notebook">
-    <nav class="bookmarks" aria-label="快速跳至章節"><a href="#intro">動機</a><a href="#projects">專案</a><a href="#timeline">方式</a><a href="#evaluation">驗收</a></nav>
+    <nav class="bookmarks" aria-label="快速跳至章節"><a href="#intro" title="動機（移動焦點至學習動機區域）" aria-label="動機（移動焦點至學習動機區域）">動機</a><a href="#projects" title="專案（移動焦點至專案區域）" aria-label="專案（移動焦點至專案區域）">專案</a><a href="#timeline" title="方式（移動焦點至學習方式區域）" aria-label="方式（移動焦點至學習方式區域）">方式</a><a href="#evaluation" title="驗收（移動焦點至課堂約定與驗收區域）" aria-label="驗收（移動焦點至課堂約定與驗收區域）">驗收</a></nav>
     <div class="sheet">
       <div class="spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hole-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -195,7 +196,7 @@
           </div>
         </section>
 
-        <section class="chapter" id="intro" aria-labelledby="intro-title">
+        <section class="chapter" id="intro" tabindex="-1" aria-labelledby="intro-title">
           <p class="chapter-kicker">CHAPTER 01 / WHY</p>
           <h2 id="intro-title">為什麼想這樣學？</h2>
           <p class="lead-note">我已接觸 HTML、CSS、JavaScript 與 Python 等技術，希望在完成老師安排的共同學習要求後，於適當課堂時段進行更具挑戰性的實作。自主學習也需要有計畫、有紀錄、可以接受檢視。</p>
@@ -207,20 +208,20 @@
           <span class="small-scribble">↳ 重點不是做得多，而是真的學會。</span>
         </section>
 
-        <section class="chapter" id="projects" aria-labelledby="projects-title">
+        <section class="chapter" id="projects" tabindex="-1" aria-labelledby="projects-title">
           <p class="chapter-kicker">CHAPTER 02 / PROJECTS</p>
           <h2 id="projects-title">這學期想做的事</h2>
           <p class="lead-note">以目前已有的網站與開發經驗為起點。以下為可選的實作方向，將視課程進度、實際需求及老師建議調整；不代表全部必須於同一學期完成。</p>
           <div class="project-list">
-            <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT A / PERSONAL WEBSITE</div><h3 class="project-title">個人網站優化</h3><div class="project-url">tofu1201.tw</div></div><a class="project-link" href="https://tofu1201.tw" target="_blank" rel="noopener noreferrer">查看網站 ↗</a></div><ul><li>調整網站版面、手機瀏覽體驗與無障礙設計。</li><li>檢查載入效率、維護性與資訊架構。</li><li>整理修改前後比較，說明改善原因與成果。</li></ul></article>
-            <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT B / WEB SERVICE</div><h3 class="project-title">既有網站與服務維護</h3><div class="project-url">tfdst.xyz</div></div><a class="project-link" href="https://tfdst.xyz" target="_blank" rel="noopener noreferrer">查看網站 ↗</a></div><ul><li>盤點需要改進的介面、功能或使用流程。</li><li>重新整理部分程式結構，練習可維護的寫法。</li><li>以測試與操作紀錄確認調整是否有效。</li></ul></article>
-            <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT C / COMMUNITY WEBSITE</div><h3 class="project-title">社群網站使用體驗改善</h3><div class="project-url">jajh.art</div></div><a class="project-link" href="https://jajh.art" target="_blank" rel="noopener noreferrer">查看網站 ↗</a></div><ul><li>研究網站導覽與行動裝置操作體驗。</li><li>改善資訊呈現與常見互動流程。</li><li>檢視使用者隱私與基本資料安全設計。</li></ul></article>
+            <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT A / PERSONAL WEBSITE</div><h3 class="project-title">個人網站優化</h3><div class="project-url">tofu1201.tw</div></div><a class="project-link" href="https://tofu1201.tw" target="_blank" rel="noopener noreferrer" title="查看網站：Tofu Chen 個人網站（另開新視窗）" aria-label="查看網站：Tofu Chen 個人網站（另開新視窗）">查看網站 <span aria-hidden="true">↗</span><span class="link-notice">另開新視窗</span></a></div><ul><li>調整網站版面、手機瀏覽體驗與無障礙設計。</li><li>檢查載入效率、維護性與資訊架構。</li><li>整理修改前後比較，說明改善原因與成果。</li></ul></article>
+            <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT B / WEB SERVICE</div><h3 class="project-title">既有網站與服務維護</h3><div class="project-url">tfdst.xyz</div></div><a class="project-link" href="https://tfdst.xyz" target="_blank" rel="noopener noreferrer" title="查看網站：tfdst.xyz（另開新視窗）" aria-label="查看網站：tfdst.xyz（另開新視窗）">查看網站 <span aria-hidden="true">↗</span><span class="link-notice">另開新視窗</span></a></div><ul><li>盤點需要改進的介面、功能或使用流程。</li><li>重新整理部分程式結構，練習可維護的寫法。</li><li>以測試與操作紀錄確認調整是否有效。</li></ul></article>
+            <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT C / COMMUNITY WEBSITE</div><h3 class="project-title">社群網站使用體驗改善</h3><div class="project-url">jajh.art</div></div><a class="project-link" href="https://jajh.art" target="_blank" rel="noopener noreferrer" title="查看網站：jajh.art（另開新視窗）" aria-label="查看網站：jajh.art（另開新視窗）">查看網站 <span aria-hidden="true">↗</span><span class="link-notice">另開新視窗</span></a></div><ul><li>研究網站導覽與行動裝置操作體驗。</li><li>改善資訊呈現與常見互動流程。</li><li>檢視使用者隱私與基本資料安全設計。</li></ul></article>
             <article class="project-row"><div class="project-header"><div><div class="project-index">PROJECT D / OPTIONAL</div><h3 class="project-title">Python 與 Discord Bot</h3><div class="project-url">依課堂環境選擇合適主題</div></div></div><ul><li>練習事件處理、指令流程、例外處理與測試。</li><li>製作簡單的功能說明與錯誤排查紀錄。</li><li>不在學校設備儲存 SSH 私鑰、機器人 Token 或正式服務的敏感憑證。</li></ul></article>
           </div>
           <div class="scribbled-box">✎ 每次先選定一個可完成的小目標，再逐步累積成完整作品。</div>
         </section>
 
-        <section class="chapter" id="timeline" aria-labelledby="timeline-title">
+        <section class="chapter" id="timeline" tabindex="-1" aria-labelledby="timeline-title">
           <p class="chapter-kicker">CHAPTER 03 / PROCESS</p>
           <h2 id="timeline-title">學習怎麼進行？</h2>
           <p class="lead-note">不以固定週數強行安排，而是依課堂實際可運用的時間，採取「確認目標 → 分析問題 → 自主實作 → 展示成果」的循環。</p>
@@ -228,7 +229,7 @@
           <div class="paper-meta"><span>工具：優先使用瀏覽器及學校允許的環境</span><span>成果：文字紀錄／截圖／功能展示</span></div>
         </section>
 
-        <section class="chapter" id="evaluation" aria-labelledby="evaluation-title">
+        <section class="chapter" id="evaluation" tabindex="-1" aria-labelledby="evaluation-title">
           <p class="chapter-kicker">CHAPTER 04 / CHECKLIST</p>
           <h2 id="evaluation-title">課堂約定與成果驗收</h2>
           <p class="lead-note">自主學習不是免除資訊課應有的學習、作業或評量，而是在老師同意與課堂秩序許可的情況下，延伸自主探究的深度。</p>
@@ -238,7 +239,7 @@
           </div>
         </section>
 
-        <section class="chapter" id="teacher" aria-labelledby="teacher-title">
+        <section class="chapter" id="teacher" tabindex="-1" aria-labelledby="teacher-title">
           <p class="chapter-kicker">CHAPTER 05 / NOTE TO TEACHER</p>
           <h2 id="teacher-title">給資訊老師的一張便條</h2>
           <div class="request"><h3>希望老師可以同意……</h3><p>在完成資訊課基本學習要求、遵守課堂規定並接受老師指導與評量的前提下，讓我在適當的課堂時段進行本計畫中的自主學習與實作。如果當時沒有必要跟隨教師廣播畫面，希望能經老師同意後，讓電腦恢復個人操作畫面，以便進行開發、測試及展示。實際實施方式及範圍仍以老師的教學安排為準。</p></div>

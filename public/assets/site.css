@@ -28,6 +28,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 svg { display: block; flex-shrink: 0; }
 ::selection { background: #dedede; color: #0a0a0a; }
 :focus-visible { outline: 2px solid #dedede; outline-offset: 6px; border-radius: 3px; }
+main[tabindex="-1"]:focus-visible, section[tabindex="-1"]:focus-visible { outline-offset: -2px; }
 .container { width: min(var(--content-width), calc(100% - var(--page-gutter) - var(--page-gutter))); margin-inline: auto; }
 .icon { width: 23px; height: 23px; }
 .skip-link { position: fixed; top: -80px; left: 20px; padding: 15px 22px; background: #eee; color: #111; z-index: 200; }
@@ -156,6 +157,7 @@ h2 { font-size: 23px; font-weight: 500; letter-spacing: 1px; line-height: 1.6; }
 .identity-name { font-size: 15px; line-height: 1.45; font-weight: 500; letter-spacing: -.2px; overflow-wrap: anywhere; }
 .team-card .identity-name { font-size: 16px; }
 .identity-role { font-size: 12px; color: #a0a0a0; line-height: 1.5; overflow-wrap: anywhere; }
+.link-notice { font-size: 11px; font-weight: 400; line-height: 1.5; letter-spacing: .2px; color: #a0a0a0; }
 .card-arrow { width: 15px; height: 15px; color: #888; margin-left: auto; opacity: 0; transition: opacity .2s, transform .2s; }
 .identity-card[href]:hover .card-arrow, .identity-card[href]:focus-visible .card-arrow { opacity: 1; transform: translate(2px, -2px); }
 .identity-card[href]:hover .identity-name { color: #fff; }
@@ -163,6 +165,7 @@ h2 { font-size: 23px; font-weight: 500; letter-spacing: 1px; line-height: 1.6; }
 .social-link { display: flex; align-items: center; gap: 12px; min-height: 64px; padding-block: 6px 18px; border-bottom: 1px solid #3a3a3a; color: #cacaca; transition: color .2s, border-color .2s; }
 .social-link > .icon:first-child { width: 21px; height: 21px; }
 .social-link > span { font-size: 13px; }
+.social-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .social-arrow { width: 14px; height: 14px; margin-left: auto; color: #999; transition: transform .2s; }
 .social-link[href]:hover { border-color: #ddd; color: #fff; }
 .social-link[href]:hover .social-arrow { transform: translate(2px, -2px); color: #eee; }
@@ -171,8 +174,9 @@ h2 { font-size: 23px; font-weight: 500; letter-spacing: 1px; line-height: 1.6; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 85px; border-top: 1px solid var(--line); color: #919191; font-size: 11px; letter-spacing: .2px; }
 .footer-info { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; min-width: 0; padding-block: 18px; line-height: 1.8; }
 .photo-credit { color: #858585; }
-.photo-credit a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #555; }
+.photo-credit a { display: inline-block; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #555; }
 .photo-credit a:hover { color: #ddd; }
+.photo-credit .link-notice { display: inline-block; margin-inline-start: 4px; }
 .site-footer > a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #aaa; border-radius: 50%; flex-shrink: 0; }
 .site-footer > a:hover { background: #191919; color: #fff; }
 .site-footer .icon { width: 18px; height: 18px; }
