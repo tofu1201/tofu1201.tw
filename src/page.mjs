@@ -4,7 +4,6 @@ import { escapeHtml as e, renderSearchHead } from './seo.mjs';
 
 export { escapeHtml } from './seo.mjs';
 const navigation = [['home', '首頁'], ['teams', '團隊'], ['activities', '活動'], ['friends', '友站'], ['contact', '聯繫']];
-const newWindowNote = '<span class="link-notice">另開新視窗</span>';
 
 function newWindowAttributes(purpose) {
   const label = e(`${purpose}（另開新視窗）`);
@@ -20,7 +19,7 @@ function identityCard(item, kind) {
   const logo = `<span class="identity-logo logo-${e(item.logoTheme)}">${item.logo
     ? `<img src="${e(item.logo)}" alt="" width="64" height="64" loading="lazy" decoding="async">`
     : `<span class="logo-fallback" aria-hidden="true">${e(item.initials)}</span>`}</span>`;
-  const content = `${logo}<div class="identity-copy"><h3 class="identity-name">${e(item.name)}</h3>${item.role || item.roleLabel ? `<p class="identity-role">${e(item.roleLabel || item.role)}</p>` : ''}${item.url ? newWindowNote : ''}</div>`;
+  const content = `${logo}<div class="identity-copy"><h3 class="identity-name">${e(item.name)}</h3>${item.role || item.roleLabel ? `<p class="identity-role">${e(item.roleLabel || item.role)}</p>` : ''}</div>`;
   return item.url
     ? `<a class="identity-card ${kind}-card" href="${e(item.url)}" ${newWindowAttributes(`${item.name}${item.roleLabel || item.role ? `，${item.roleLabel || item.role}` : ''}`)}>${content}${icon('arrow', 'card-arrow')}</a>`
     : `<div class="identity-card ${kind}-card">${content}</div>`;
@@ -92,7 +91,7 @@ export function renderPage({ modified } = {}) {
     <section id="contact" class="section contact" aria-labelledby="contact-title" tabindex="-1">
       <div class="container section-grid"><h2 id="contact-title">聯繫</h2><div class="socials">${profile.socials.map((social) => {
         const isMail = social.url?.startsWith('mailto:');
-        const content = `${icon(social.icon)}<span class="social-copy"><span>${e(social.name)}</span>${social.url && !isMail ? newWindowNote : ''}</span>${social.url && !isMail ? icon('arrow', 'social-arrow') : ''}`;
+        const content = `${icon(social.icon)}<span>${e(social.name)}</span>${social.url && !isMail ? icon('arrow', 'social-arrow') : ''}`;
         const mailLabel = e(`${social.name}：${profile.email}（開啟電子郵件程式）`);
         return social.url
           ? `<a class="social-link" href="${e(social.url)}" ${isMail ? `title="${mailLabel}" aria-label="${mailLabel}"` : newWindowAttributes(`${profile.name} 的 ${social.name}`)}>${content}</a>`
@@ -102,7 +101,7 @@ export function renderPage({ modified } = {}) {
   </main>
 
   <footer class="site-footer container">
-    <div class="footer-info"><span>© ${new Date().getFullYear()} ${e(profile.name)}</span>${profile.portrait.src && profile.portrait.credit ? `<span class="photo-credit" title="照片經裁切、縮小並轉為 WebP">“<a href="${e(profile.portrait.credit.url)}" ${newWindowAttributes(`形象照「${profile.portrait.credit.title || profile.portrait.alt}」原始照片`)}>${e(profile.portrait.credit.title || profile.portrait.alt)}${newWindowNote}</a>” by <a href="${e(profile.portrait.credit.creatorUrl || profile.portrait.credit.url)}" ${newWindowAttributes(`${profile.portrait.credit.name} 的 Flickr 相簿`)}>${e(profile.portrait.credit.name)}${newWindowNote}</a>, <a href="${e(profile.portrait.credit.licenseUrl)}" ${newWindowAttributes(`${profile.portrait.credit.licenseName} 授權條款`)}>${e(profile.portrait.credit.licenseName)}${newWindowNote}</a></span>` : ''}</div>
+    <div class="footer-info"><span>© ${new Date().getFullYear()} ${e(profile.name)}</span>${profile.portrait.src && profile.portrait.credit ? `<span class="photo-credit" title="照片經裁切、縮小並轉為 WebP">“<a href="${e(profile.portrait.credit.url)}" ${newWindowAttributes(`形象照「${profile.portrait.credit.title || profile.portrait.alt}」原始照片`)}>${e(profile.portrait.credit.title || profile.portrait.alt)}${icon('arrow', 'credit-arrow')}</a>” by <a href="${e(profile.portrait.credit.creatorUrl || profile.portrait.credit.url)}" ${newWindowAttributes(`${profile.portrait.credit.name} 的 Flickr 相簿`)}>${e(profile.portrait.credit.name)}${icon('arrow', 'credit-arrow')}</a>, <a href="${e(profile.portrait.credit.licenseUrl)}" ${newWindowAttributes(`${profile.portrait.credit.licenseName} 授權條款`)}>${e(profile.portrait.credit.licenseName)}${icon('arrow', 'credit-arrow')}</a></span>` : ''}</div>
     <a ${sectionAttributes('home', '回到首頁', '首頁')}>${icon('up')}</a>
   </footer>
   <button class="motion-toggle" type="button" data-paused="false" aria-label="暫停背景動畫" title="暫停背景動畫" hidden>${icon('pause', 'motion-pause')}${icon('play', 'motion-play')}</button>

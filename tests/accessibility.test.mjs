@@ -18,11 +18,11 @@ for (const name of await readdir(new URL('../public/', import.meta.url))) {
   pages.set(name, name === 'self.html' ? renderLearningPage(source) : source);
 }
 
-test('every new-window link announces the behavior in visible text, title and accessible name', () => {
+test('every new-window link announces the behavior in title and accessible name without repetitive visible text', () => {
   for (const [page, html] of pages) {
     for (const link of links(html).filter((link) => link.target === '_blank')) {
       const context = `${page}: ${link.href}`;
-      assert.ok(link.text.includes('另開新視窗'), `Missing visible warning: ${context}`);
+      assert.ok(!link.text.includes('另開新視窗'), `Repetitive visible warning: ${context}`);
       assert.ok(link.title?.includes('另開新視窗'), `Missing title warning: ${context}`);
       assert.ok((link['aria-label'] || link.text).includes('另開新視窗'), `Missing accessible warning: ${context}`);
       assert.ok(link.title.replace('（另開新視窗）', '').trim(), `Missing link purpose: ${context}`);
