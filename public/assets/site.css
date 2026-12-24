@@ -174,7 +174,8 @@ h2 { font-size: 23px; font-weight: 500; letter-spacing: 1px; line-height: 1.6; }
 .photo-credit { color: #858585; }
 .photo-credit a { display: inline-block; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #555; }
 .photo-credit a:hover { color: #ddd; }
-.accessibility-badge { flex-shrink: 0; margin-block: 8px; }
+.footer-badge { display: flex; flex-basis: 100%; }
+.accessibility-badge { flex-shrink: 0; }
 .accessibility-badge img { display: block; width: 88px; height: 31px; max-width: none; }
 .site-footer > a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #aaa; border-radius: 50%; flex-shrink: 0; }
 .site-footer > a:hover { background: #191919; color: #fff; }
@@ -242,6 +243,7 @@ h2 { font-size: 23px; font-weight: 500; letter-spacing: 1px; line-height: 1.6; }
   .social-link > .icon:first-child { width: 20px; height: 20px; }
   .site-footer { flex-direction: column; justify-content: center; gap: 8px; padding: 20px 0 24px; font-size: 10px; text-align: center; }
   .footer-info { flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 0; }
+  .footer-badge { flex-basis: auto; margin-block: 8px; }
 }
 @media (max-width: 620px) {
   .hero-inner { gap: 28px; padding-block: 36px 80px; }
