@@ -52,3 +52,13 @@ test('email links describe opening the mail application without claiming a new w
   assert.ok(mail['aria-label'].includes('開啟電子郵件程式'));
   assert.ok(!mail.text.includes('另開新視窗'));
 });
+
+test('homepage shows the accessibility badge at the mandated size and links to its certification record', async () => {
+  const [, link, image] = pages.get('home').match(/<a\b([^>]*accessibility-badge[^>]*)><img\b([^>]*)><\/a>/) ?? [];
+  assert.ok(link, 'Missing accessibility badge');
+  assert.equal(attributes(link).href, 'https://accessibility.moda.gov.tw/Applications/Detail?category=20261207203402');
+  assert.equal(attributes(link).title, '無障礙網站');
+  const { src, width, height, alt } = attributes(image);
+  assert.deepEqual({ width, height, alt }, { width: '88', height: '31', alt: '通過A無障礙網頁檢測' });
+  await readFile(new URL(`../public${src}`, import.meta.url));
+});
